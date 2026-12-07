@@ -1,0 +1,64 @@
+# ==========================================
+# Simulink Temporary & Cache Files
+# ==========================================
+slprj/
+**/slprj/
+*.slxc
+*.autosave
+*.slx.autosave
+*.slx.original
+*.mdl.autosave
+*.slx.r20*
+*.mdl.r20*
+
+# ==========================================
+# Code Generation & Build Outputs
+# ==========================================
+codegen/
+**/codegen/
+*_ert_rtw/
+*_grt_rtw/
+*_sfcn_rtw/
+slcov_output/
+*sldv_output/
+
+# ==========================================
+# MATLAB Autosaves & Temporary Files
+# ==========================================
+*.asv
+*.m~
+untitled*
+*.mat~
+
+# ==========================================
+# Compiled MEX & Binaries
+# ==========================================
+*.mex*
+*.mexw32
+*.mexw64
+*.mexa64
+*.mexmaci64
+*.mexmaca64
+*.p
+
+# ==========================================
+# MATLAB / Simulink Project Metadata
+# ==========================================
+# Ignore local user-specific project state, but KEEP project definitions
+.SimulinkProject/.local/
+resources/project/*/.local/
+
+# ==========================================
+# App Designer & Packaging
+# ==========================================
+*.mlappinstall
+*.mltbx
+
+# ==========================================
+# OS & Editor Artifacts
+# ==========================================
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

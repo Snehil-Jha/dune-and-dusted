@@ -83,3 +83,8 @@ yline(Tr,'--m','Erratic / Rhythmic');
 xlabel('Time (s)')
 ylabel('Rhythm')
 grid on;
+
+%% prepare the input to simulink
+
+energyTS = timeseries(energy,(0:numel(energy)-1)');
+rhythmTS = timeseries(rhythm,(0:numel(rhythm)-1)');
