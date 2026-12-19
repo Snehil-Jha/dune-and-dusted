@@ -7,7 +7,9 @@
 
 clear; close all; clc
  
-root = fileparts(mfilename('fullpath'));
+% the original was not working for one of our team members, so modified it
+% root = fileparts(mfilename('fullpath'));
+root = pwd; 
 D    = fullfile(root,'data');
 M    = load(fullfile(D,'landing_zones.mat'));
  
@@ -164,8 +166,9 @@ for k = 1:n
     catch
     end
 end
-disp(coeff); disp(table(Site,Slope_deg,Roughness_m,InlierRMS_m))
- 
+coeff_a = coeff(:, 1); coeff_b = coeff(:, 2); coeff_c = coeff(:, 3);
+disp(table(Site, coeff_a, coeff_b, coeff_c,Slope_deg,Roughness_m,InlierRMS_m))
+
 [~,iSS] = max(Slope_deg ./ Roughness_m);   % steep relative to its roughness
 [~,iFR] = min(Slope_deg ./ Roughness_m);   % flat relative to its roughness
 fprintf('Steep, smooth:    Site %s (slope %.2f deg, RMS %.3f m)\n', ...
