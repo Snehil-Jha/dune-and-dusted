@@ -177,7 +177,8 @@ fprintf('Flatter, rougher: Site %s (slope %.2f deg, RMS %.3f m)\n', ...
     char(Site(iFR)), Slope_deg(iFR), Roughness_m(iFR))
  
 % Answer Q5: Compare two sites. Why might an inlier-only RMS differ?
-% Name the two sites printed above and quote both measurements for each.
+% Steep, smooth: Site B (slope 10.20 deg, RMS 0.046 m)
+% Flatter, rougher: Site D (slope 1.70 deg, RMS 0.181 m)
 % Slope is the tilt of the fitted plane; RMS roughness is the scatter about it,
 % so a site can be steep yet smooth, or flat yet rough. A robust fit that keeps
 % only inliers would drop rocks, pits and spikes, so the reported roughness
@@ -243,8 +244,12 @@ for k = 1:n
 end
  
 % Answer Q7:
-% Using the scores above, say which site wins with equal weights, which wins  when slope counts 0.6, and the numbers
-% behind any change. For every rejected  site, name each failed limit printed above.
+% Only A and C pass all limits. Equal weights pick C (J = 0.396 vs 0.567 for A),
+% since C has lower roughness (0.040 vs 0.088 m) and fewer obstacles (1.10 vs
+% 4.07 %). With weights [0.6 0.2 0.2] slope dominates, so the flatter A wins
+% (0.460 vs 0.517): A is flatter, C is smoother with fewer obstacles.
+% Site B fails slope (10.199 > 8 deg). Site D fails roughness (0.181 > 0.15 m),
+% obstacles (10.066 > 5 %) and restricted overlap (18.135 > 0 %).
  
 % Failure test: restricted overlap 1 % at every site
 metricsFail = metrics;
